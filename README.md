@@ -60,3 +60,11 @@ Unknown non-empty commands print `?`.
 - `builtin/output.v` — freestanding runtime output support.
 
 This is an early kernel. Hardware support and kernel services beyond the features listed above remain incomplete.
+
+## Notes
+
+- This project is primarily a proof of concept (POC).
+- The kernel is experimental and is not intended for production use.
+- Parts of the codebase are AI-generated and may contain errors or unexpected behavior. Please report any issues you encounter.
+- This project is under active development. Features, APIs, and internal architecture may change significantly over time.
+- Contributions, suggestions, and constructive feedback are welcome.
