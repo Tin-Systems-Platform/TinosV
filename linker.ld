@@ -1,0 +1,10 @@
+ENTRY(limine_entry)
+SECTIONS
+{
+    . = 0xffffffff80000000;
+    .text : ALIGN(4K) { *(.text .text.*) }
+    .rodata : ALIGN(4K) { *(.rodata .rodata.*) }
+    .limine_requests : ALIGN(8) { KEEP(*(.limine_requests)) }
+    .data : ALIGN(4K) { *(.data .data.*) }
+    .bss : ALIGN(4K) { *(COMMON) *(.bss .bss.*) }
+}
