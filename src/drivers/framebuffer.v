@@ -96,7 +96,7 @@ fn write_byte(value u8) {
 	} else {
 		draw_character(value, cursor_x, cursor_y)
 		cursor_x += u64((font_width + 1) * font_scale)
-		if cursor_x + u64((font_width + 1) * font_scale) > framebuffer_width {
+		if cursor_x + u64(font_width * font_scale) > framebuffer_width {
 			cursor_x = 0
 			cursor_y += u64((font_height + 2) * font_scale)
 		}
@@ -644,6 +644,15 @@ fn glyph_row(character u8, row int) u8 {
 		if row == 4 { return 8 }
 		if row == 5 { return 16 }
 		return 31
+	}
+	if character == u8(`<`) {
+		if row == 0 { return 1 }
+		if row == 1 { return 2 }
+		if row == 2 { return 4 }
+		if row == 3 { return 8 }
+		if row == 4 { return 4 }
+		if row == 5 { return 2 }
+		return 1
 	}
 	if character == u8(`>`) {
 		if row == 0 { return 16 }
