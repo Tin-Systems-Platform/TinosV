@@ -2,6 +2,7 @@ module shell
 
 import drivers
 import drivers.keyboard
+import shell.commands
 
 const line_capacity = 100
 
@@ -40,7 +41,7 @@ fn write_prompt() {
 
 fn execute(line [line_capacity]u8, length int) {
 	if command_is(line, length, 'help') {
-		drivers.write('help clear echo ver\n')
+		commands.help()
 	} else if command_is(line, length, 'clear') {
 		drivers.clear()
 	} else if command_is(line, length, 'echo') {
